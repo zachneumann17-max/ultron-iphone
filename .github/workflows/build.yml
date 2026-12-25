@@ -15,23 +15,30 @@ jobs:
         run: swift test
 
   build-iphone:
-    name: Build the iPhone app
-    # macos-26 carries Xcode 26, which is enough: the app targets iOS 26 and later.
-    # The xcode-27 machines also work, but were slow to become available.
-    runs-on: macos-26
-    timeout-minutes: 30
+    # GitHub's hosted Macs are in short supply, so the same build is requested from
+    # several pools at once. Any one of them finishing is enough.
+    name: Build the iPhone app (${{ matrix.mac }})
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [macos-26, macos-26-intel, macos-15]
     steps:
       - uses: actions/checkout@v4
 
-      - name: Show the Xcode version
+      - name: Choose the newest Xcode on this machine
         run: |
-          ls /Applications | grep -i xcode
+          ls -d /Applications/Xcode*.app
+          newest=$(ls -d /Applications/Xcode_[0-9]*.app | grep -vi -e beta -e candidate | sort -V | tail -1)
+          echo "Using $newest"
+          sudo xcode-select -s "$newest"
           xcodebuild -version
           xcodebuild -showsdks | grep -i iphoneos
 
       - name: Create the Xcode project
         run: |
-          brew install xcodegen
+          which xcodegen || brew install xcodegen
           xcodegen generate
 
       - name: Build (unsigned)
@@ -56,12 +63,12 @@ jobs:
       - name: Upload Ultron.ipa
         uses: actions/upload-artifact@v4
         with:
-          name: Ultron-ipa
+          name: Ultron-ipa-${{ matrix.mac }}
           path: Ultron.ipa
 
       - name: Upload the build log
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: build-log
+          name: build-log-${{ matrix.mac }}
           path: build.log
