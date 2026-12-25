@@ -37,9 +37,11 @@ jobs:
           xcodebuild -showsdks | grep -i iphoneos
 
       - name: Create the Xcode project
+        # XcodeGen's own ready-made download works on both kinds of Mac and takes seconds.
         run: |
-          which xcodegen || brew install xcodegen
-          xcodegen generate
+          curl -fsSL -o xcodegen.zip https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip
+          unzip -q xcodegen.zip -d "$RUNNER_TEMP"
+          "$RUNNER_TEMP/xcodegen/bin/xcodegen" generate
 
       - name: Build (unsigned)
         run: |
