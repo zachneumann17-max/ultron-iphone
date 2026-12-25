@@ -15,15 +15,12 @@ jobs:
         run: swift test
 
   build-iphone:
-    # GitHub's hosted Macs are in short supply, so the same build is requested from
-    # several pools at once. Any one of them finishing is enough.
-    name: Build the iPhone app (${{ matrix.mac }})
-    runs-on: ${{ matrix.mac }}
-    timeout-minutes: 40
-    strategy:
-      fail-fast: false
-      matrix:
-        mac: [macos-26, macos-26-intel, macos-15]
+    name: Build the iPhone app
+    # GitHub's Apple-silicon Macs (macos-26, xcode-27) were in short supply when this was set up
+    # and jobs waited 15 minutes and were cancelled. The Intel pool answered at once. Xcode
+    # there builds the same iPhone app. If this label is ever retired, change it to macos-26.
+    runs-on: macos-26-intel
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -65,12 +62,12 @@ jobs:
       - name: Upload Ultron.ipa
         uses: actions/upload-artifact@v4
         with:
-          name: Ultron-ipa-${{ matrix.mac }}
+          name: Ultron-ipa
           path: Ultron.ipa
 
       - name: Upload the build log
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: build-log-${{ matrix.mac }}
+          name: build-log
           path: build.log

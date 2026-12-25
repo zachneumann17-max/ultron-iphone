@@ -6,8 +6,8 @@ Built for an iPhone 18 Pro Max on iOS 27. It needs iOS 26 or later and Apple Int
 
 ## What has and has not been tested
 
-- Tested: the shared logic in `Core/` (commands, notes, job log, timers, wake phrase matching, sentence splitting, prompt building, memory handling). It compiles and passes 32 unit tests on Linux, and was run through a typed conversation using a small stand-in model.
-- Not tested: everything in `App/`. That is the part that talks to the iPhone's microphone, speech recognition, Apple's built-in model and voices. It was written without a Mac and has never been compiled against Apple's tools or run on a phone. Expect the first cloud build to turn up errors that need fixing.
+- Tested: the shared logic in `Core/` (commands, notes, job log, timers, wake phrase matching, sentence splitting, prompt building, memory handling). It passes 32 unit tests on Linux and on GitHub, and was run through a typed conversation using a small stand-in model.
+- Compiled, not run: everything in `App/`, the part that talks to the iPhone's microphone, speech recognition, Apple's built-in model and voices. It builds cleanly with Xcode 26.6 on GitHub, but it was written without a Mac or an iPhone and has never been run on a phone. Expect things to fix after the first real use.
 
 ## How it gets onto the phone without a Mac
 
@@ -17,7 +17,7 @@ Built for an iPhone 18 Pro Max on iOS 27. It needs iOS 26 or later and Apple Int
 ### One-time setup
 
 1. Create a free account at github.com.
-2. Connect GitHub in this conversation so the code can be pushed, the build watched, and compile errors fixed for you.
+2. Put this project in a repository on that account. Every push to `main` starts a build.
 3. On the Windows laptop, install Apple Devices (or iTunes) from Apple's website, then Sideloadly from sideloadly.io.
 4. On the iPhone: Settings, Apple Intelligence and Siri, switch Apple Intelligence on, and leave the phone on Wi-Fi and power until its model has downloaded.
 
