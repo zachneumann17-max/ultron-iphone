@@ -1,0 +1,41 @@
+# Describes the iPhone app. XcodeGen turns this into an Xcode project on the build machine,
+# so no Xcode project file has to be kept (or edited) by hand.
+name: Ultron
+options:
+  bundleIdPrefix: com.ultronshop
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Ultron:
+    type: application
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources:
+      - App
+      - Core/Sources/UltronCore
+    info:
+      path: Support/Info.plist
+      properties:
+        CFBundleDisplayName: Ultron
+        NSMicrophoneUsageDescription: Ultron listens for "Hey Ultron" and for what you ask it. The audio never leaves this iPhone.
+        NSSpeechRecognitionUsageDescription: Ultron turns what you say into text on this iPhone so it can answer you.
+        UILaunchScreen: {}
+        UIUserInterfaceStyle: Dark
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ultronshop.assistant
+        PRODUCT_NAME: Ultron
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_PREVIEWS: NO
